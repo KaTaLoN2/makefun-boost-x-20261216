@@ -49,6 +49,10 @@ if (handles.size !== 1) {
   console.error('all posts must come from one X account');
   process.exit(1);
 }
+if (handles.has('makefunai')) {
+  console.error('posts must not be by @makefunai itself');
+  process.exit(1);
+}
 if (ids.size !== data.posts.length) {
   console.error('posts must be distinct');
   process.exit(1);
